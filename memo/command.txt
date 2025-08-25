@@ -1,0 +1,59 @@
+・ディレクトリ
+C:\React\twitter
+  ├── backend                  ← Node.js (Express + PostgreSQL)
+  │    ├── server.js           ← サーバーの起点 (Expressを立ち上げる)
+  │    │
+  │    ├── routes/             ← URLルーティング
+  │    │     └── posts.js      ← /posts 用ルート
+  │    │
+  │    ├── controllers/        ← リクエスト処理
+  │    │     └── postController.js
+  │    │
+  │    ├── db/                 ← DB接続関連
+  │    │     └── index.js      ← PostgreSQL接続設定
+  │    │
+  │    └── package.json        ← backend依存関係
+  │
+  ├── frontend                 ← React (UI)
+  │    ├── src/                ← Reactのソースコード
+  │    ├── public/             ← 静的ファイル
+  │    └── package.json        ← frontend依存関係
+  │
+  └── README.md                ← プロジェクト説明
+
+
+🛠 プロジェクト作成ステップ
+1. twitterフォルダを作成
+cd C:\React
+mkdir twitter
+cd twitter
+
+2. フロントエンド作成（React）
+npx create-react-app frontend
+成功すると C:\React\twitter\frontend に React プロジェクトができます。
+（すでに vite や next.js を使いたければそれでもOKですが、学習用ならCRAで十分）
+
+3. バックエンド作成（Express）
+mkdir backend
+cd backend
+npm init -y
+npm install express pg cors
+
+express : Webフレームワーク
+pg : PostgreSQL接続用ドライバ
+cors : フロント（http://localhost:3000）とバック（http://localhost:5000）をつなぐため
+
+4.起動
+cd C:\React\twitter\frontend
+npm start
+
+cd C:\React\twitter\backend
+node server.js
+
+将来的に二つ起動めんどいときはconcurrently を使うといいらしい
+
+cd C:\React\twitter\frontend
+npm install axios
+
+cd frontend
+npm install react-router-dom
